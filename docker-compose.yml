@@ -1,0 +1,7 @@
+services:
+    backend:
+        container_name: vdo-ninja-backend
+        build: .
+        restart: unless-stopped
+        ports:
+            - "${HTTP_PORT}:80"

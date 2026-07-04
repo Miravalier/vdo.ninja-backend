@@ -259,5 +259,21 @@ wss.on('connection', ws => {
 });
 
 server.listen(port, () => {
-    console.log(`VDONinja WebSocket server listening on port ${port}`);
+    console.log(`VDONinja WebSocket server listening`);
 });
+
+const shutdown = () => {
+    server.closeAllConnections();
+
+    server.close(() => {
+        process.exit(0);
+    });
+
+    setTimeout(() => {
+        console.error("Server close timed out.");
+        process.exit(1);
+    }, 10000);
+}
+
+process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown);
