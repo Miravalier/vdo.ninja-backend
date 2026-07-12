@@ -124,6 +124,9 @@ wss.on('connection', ws => {
         } catch (error) {
             return;
         }
+        if (data.type === "keepalive-ping") {
+            return;
+        }
         if (!data.request) {
             if (!data.UUID) return;
             const target = clients.get(data.UUID);
